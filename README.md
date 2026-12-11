@@ -15,3 +15,9 @@
 - Zustand
 
 Site: https://lynx-portfolio-seven.vercel.app/
+
+## Adding a project
+
+Tiles live in `src/lib/projects.js`. Read [`docs/ADDING-A-PROJECT.md`](docs/ADDING-A-PROJECT.md), then run
+`npm run check:projects`. The build runs the same check.
+

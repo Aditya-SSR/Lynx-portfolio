@@ -4,7 +4,7 @@ import { useCallback, useEffect, useRef } from "react";
 import Lenis from "lenis";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { useStore } from "@/lib/store";
+import { useStore, motionState } from "@/lib/store";
 import { setLenis } from "@/lib/lenis";
 import { loadSite } from "@/lib/loader";
 import { prefersReducedMotion } from "@/lib/motion";
@@ -31,6 +31,9 @@ export default function Experience() {
   useEffect(() => {
     if ("scrollRestoration" in history) history.scrollRestoration = "manual";
     window.scrollTo(0, 0);
+    // the browser may have restored the old scroll before this ran; reset the carousel to match
+    motionState.target = 0;
+    motionState.progress = 0;
     if (prefersReducedMotion()) return;
 
     const lenis = new Lenis({ duration: 1.2, smoothWheel: true, touchMultiplier: 1.4 });
